@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Random Forest Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        input {
+            margin: 5px 0;
+            padding: 6px;
+            width: 200px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Enter Input Parameters</h2>
+
+<form action="{{url_for('predict')}}" id="predictionForm" method="post">
+    <input type="number" step="any" name="Time" placeholder="Time" required><br>
+    <input type="number" step="any" name="V1" placeholder="V1" required><br>
+    <input type="number" step="any" name="V2" placeholder="V2" required><br>
+    <input type="number" step="any" name="V3" placeholder="V3" required><br>
+    <input type="number" step="any" name="V4" placeholder="V4" required><br>
+    <input type="number" step="any" name="V5" placeholder="V5" required><br>
+    <input type="number" step="any" name="V6" placeholder="V6" required><br>
+    <input type="number" step="any" name="V7" placeholder="V7" required><br>
+    <input type="number" step="any" name="V8" placeholder="V8" required><br>
+    <input type="number" step="any" name="V9" placeholder="V9" required><br>
+    <input type="number" step="any" name="V10" placeholder="V10" required><br>
+    <input type="number" step="any" name="V11" placeholder="V11" required><br>
+    <input type="number" step="any" name="V12" placeholder="V12" required><br>
+    <input type="number" step="any" name="V13" placeholder="V13" required><br>
+    <input type="number" step="any" name="V14" placeholder="V14" required><br>
+    <input type="number" step="any" name="V15" placeholder="V15" required><br>
+    <input type="number" step="any" name="V16" placeholder="V16" required><br>
+    <input type="number" step="any" name="V17" placeholder="V17" required><br>
+    <input type="number" step="any" name="V18" placeholder="V18" required><br>
+    <input type="number" step="any" name="V19" placeholder="V19" required><br>
+    <input type="number" step="any" name="V20" placeholder="V20" required><br>
+    <input type="number" step="any" name="V21" placeholder="V21" required><br>
+    <input type="number" step="any" name="V22" placeholder="V22" required><br>
+    <input type="number" step="any" name="V23" placeholder="V23" required><br>
+    <input type="number" step="any" name="V24" placeholder="V24" required><br>
+    <input type="number" step="any" name="V25" placeholder="V25" required><br>
+    <input type="number" step="any" name="V26" placeholder="V26" required><br>
+    <input type="number" step="any" name="V27" placeholder="V27" required><br>
+    <input type="number" step="any" name="V28" placeholder="V28" required><br>
+    <input type="number" step="any" name="Amount" placeholder="Amount" required><br>
+
+    <button type="submit">Predict</button>
+</form>
+
+<div id="result"></div>
+
+<script>
+document.getElementById("predictionForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+
+    const data = {
+        data: {
+            p1: parseFloat(formData.get("Time")),
+            p2: parseFloat(formData.get("V1")),
+            p3: parseFloat(formData.get("V2")),
+            p4: parseFloat(formData.get("V3")),
+            p5: parseFloat(formData.get("V4")),
+            p6: parseFloat(formData.get("V5")),
+            p7: parseFloat(formData.get("V6")),
+            p8: parseFloat(formData.get("V7")),
+            p9: parseFloat(formData.get("V8")),
+            p10: parseFloat(formData.get("V9")),
+            p11: parseFloat(formData.get("V10")),
+            p12: parseFloat(formData.get("V11")),
+            p13: parseFloat(formData.get("V12")),
+            p14: parseFloat(formData.get("V13")),
+            p15: parseFloat(formData.get("V14")),
+            p16: parseFloat(formData.get("V15")),
+            p17: parseFloat(formData.get("V16")),
+            p18: parseFloat(formData.get("V17")),
+            p19: parseFloat(formData.get("V18")),
+            p20: parseFloat(formData.get("V19")),
+            p21: parseFloat(formData.get("V20")),
+            p22: parseFloat(formData.get("V21")),
+            p23: parseFloat(formData.get("V22")),
+            p24: parseFloat(formData.get("V23")),
+            p25: parseFloat(formData.get("V24")),
+            p26: parseFloat(formData.get("V25")),
+            p27: parseFloat(formData.get("V26")),
+            p28: parseFloat(formData.get("V27")),
+            p29: parseFloat(formData.get("V28")),
+            p30: parseFloat(formData.get("Amount"))            
+
+        }
+    };
+
+    fetch("/predict", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(result => {
+        document.getElementById("result").innerText =
+            "Prediction: " + result;
+    })
+    .catch(error => {
+        console.error("Error:", error);
+        document.getElementById("result").innerText =
+            "Error occurred while predicting";
+    });
+});
+</script>
+
+</body>
+</html>

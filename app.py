@@ -24,8 +24,6 @@ def predict_api():
 def predict():
     #data=[float(x) for x in request.form.values()]
     data=request.get_json()['data']
-    #print(request.form)
-    #print(request.form.values())
     print(data)
     new_data=np.array(list(data.values())).reshape(1,-1)
     print(new_data)
